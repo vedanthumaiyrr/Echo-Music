@@ -1,0 +1,10 @@
+{
+  "name": "BERRIES — Find your frequency",
+  "short_name": "BERRIES",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090a0c",
+  "theme_color": "#090a0c",
+  "description": "A listening space for every side of you.",
+  "icons": []
+}
