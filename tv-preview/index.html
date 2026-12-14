@@ -2,68 +2,87 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08090b"><title>BERRIES — music for your own mood</title>
+<meta name="theme-color" content="#080909">
+<title>BERRIES — TV Listening Room</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
-:root{--bg:#08090b;--panel:#111318;--panel2:#171a20;--ink:#eee9df;--muted:#8c9099;--line:#292d35;--accent:#c6a4a0;--accent2:#d5c4a4}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:'Courier Prime','Courier New',monospace}
-body{background:radial-gradient(ellipse at 78% 0%,#242027 0,transparent 34%),linear-gradient(180deg,#090a0d,#07080a 75%);overflow-x:hidden}
-.shell{max-width:1600px;margin:auto;padding:28px 5vw 36px}
-.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:17px;gap:20px}
-.brand{font-size:25px;font-weight:700;letter-spacing:.19em}.brand small{display:block;margin-top:7px;font-size:9px;font-weight:400;letter-spacing:.23em;color:var(--muted)}
-.nav{display:flex;gap:25px;color:var(--muted);font-size:11px;letter-spacing:.12em}.nav span:first-child{color:var(--ink)}
-.profile{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:9px 13px;border-radius:2px}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:4vw;align-items:center;padding:5vh 0 4vh;min-height:320px}
-.kicker{font-size:10px;letter-spacing:.24em;color:var(--accent);text-transform:uppercase}
-h1{font-size:clamp(38px,5.7vw,76px);font-weight:400;line-height:1.02;letter-spacing:-.06em;margin:17px 0}
-h1 em{font-style:normal;color:var(--accent2)}.intro{max-width:490px;color:#a4a5ab;font-size:13px;line-height:1.8}
-.feature-art{height:270px;max-width:500px;width:100%;justify-self:end;position:relative;overflow:hidden;border:1px solid #3c3940;background:radial-gradient(circle at 52% 45%,#55505a 0,#25242b 34%,#101116 72%)}
-.feature-art:before{content:"";position:absolute;width:68%;aspect-ratio:1;border-radius:50%;border:1px solid #c9b5a455;left:16%;top:8%;box-shadow:0 0 0 10px #090a0b88,0 0 0 11px #c9b5a433,0 0 0 27px #090a0b66,0 0 0 28px #c9b5a422}
-.feature-art:after{content:"BERRIES\A SIDE A — AFTER DARK";white-space:pre;position:absolute;left:9%;bottom:11%;font-size:10px;line-height:1.9;letter-spacing:.22em;color:#e9dfd4}
-.art-note{position:absolute;right:8%;top:11%;font-size:10px;color:#c6b6b2;letter-spacing:.1em}
-.section-head{display:flex;justify-content:space-between;align-items:end;margin:20px 0 14px}.section-head h2{font-size:21px;font-weight:400;margin:0}.section-head small{font-size:9px;color:var(--muted);letter-spacing:.14em}
-.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
-.card{min-width:0;position:relative;padding:8px 8px 12px;border:1px solid transparent;border-radius:2px;background:transparent;transition:transform .18s ease,border-color .18s ease,background .18s ease;cursor:pointer}
-.card:hover,.card:focus,.card.active{outline:none;border-color:#777078;background:#15161b;transform:scale(1.035);z-index:2}
-.cover{aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden;margin-bottom:11px;filter:saturate(.68) brightness(.78)}
-.cover:after{content:"";position:absolute;inset:8%;border:1px solid #fff3}.cover b{font-size:29px;font-weight:400;color:#f0e7dd;z-index:1;text-shadow:0 2px 14px #000}
-.c1{background:radial-gradient(circle at 50% 45%,#9c7770,#443b43 48%,#111218)}.c2{background:linear-gradient(135deg,#263632,#76665b 55%,#b5a28b)}.c3{background:radial-gradient(circle at 65% 30%,#855b61,#352a35 60%,#101116)}.c4{background:linear-gradient(145deg,#928775,#4a514c 50%,#171b1b)}.c5{background:radial-gradient(circle at 50%,#92775d,#45342e 60%,#111116)}
-.card strong{display:block;font-size:13px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card small{display:block;margin-top:5px;font-size:9px;color:var(--muted)}
-.play{position:absolute;right:15px;top:15px;border:1px solid #d8c7b8;background:#090a0ddf;color:#f2e9df;padding:7px 10px;font:10px 'Courier Prime',monospace;letter-spacing:.08em;opacity:0;transition:opacity .15s}
-.card:hover .play,.card:focus .play,.card.active .play{opacity:1}
-.preferences{margin-top:32px;padding:18px 20px;border:1px solid var(--line);background:#0d0f13}
-.pref-title{font-size:15px;margin-bottom:7px}.pref-sub{font-size:10px;color:var(--muted);margin-bottom:16px}
-.pref-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}.pref-label{width:86px;font-size:10px;color:var(--muted);letter-spacing:.1em}
-.choice{font:10px 'Courier Prime',monospace;color:#aeb0b6;background:#15171d;border:1px solid #30333b;padding:8px 12px;cursor:pointer}
-.choice.selected,.choice:focus{color:#f2e9df;border-color:var(--accent);background:#292329;outline:none}
-.status{font-size:10px;color:var(--accent2);min-height:16px;margin-top:12px}
-.bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:28px;padding-top:15px;color:#6f737d;font-size:9px;letter-spacing:.1em;gap:15px}.hint{color:#aaa1a0;letter-spacing:0}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.feature-art{justify-self:start;height:210px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{gap:10px}.shell{padding:20px}.profile{display:none}}
-</style></head>
-<body><div class="shell">
-<header class="top"><div class="brand">BERRIES<small>MUSIC FOR YOUR OWN MOOD.</small></div><nav class="nav"><span>HOME</span><span>DISCOVER</span><span>LIBRARY</span></nav><div class="profile">YOUR SPACE · GUEST</div></header>
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap');
+:root{--bg:#080909;--panel:#111312;--panel2:#171a18;--ink:#eeeae0;--muted:#888d87;--line:#292e2a;--berry:#a64d62;--cream:#e8e5d7}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'DM Sans',Arial,sans-serif}
+body{background:radial-gradient(ellipse at 30% 45%,#20221d 0,transparent 43%),#080909}
+button,input{font:inherit}button{color:inherit;cursor:pointer}
+.app{height:100vh;min-height:520px;padding:3.1vh 4.2vw 2.4vh;display:grid;grid-template-rows:54px 1fr 82px;gap:18px;max-width:1900px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:13px}
+.brand{font:700 22px 'Courier Prime',monospace;letter-spacing:.22em}.brand span{color:var(--berry)}
+.sub{font:9px 'Courier Prime',monospace;letter-spacing:.2em;color:var(--muted);margin-top:4px}
+.header-right{display:flex;align-items:center;gap:18px}.mode{font:10px 'Courier Prime',monospace;letter-spacing:.16em;color:var(--muted)}
+.search{display:flex;gap:8px}.search input{width:220px;background:#111412;border:1px solid var(--line);padding:10px 12px;color:var(--ink);font:12px 'Courier Prime',monospace;outline:none}.search button,.chip{background:#151815;border:1px solid var(--line);padding:9px 12px;font:10px 'Courier Prime',monospace;letter-spacing:.1em}
+main{min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:4vw;align-items:center}
+.stage{min-height:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.eyebrow{font:10px 'Courier Prime',monospace;letter-spacing:.24em;color:#b9a69e;margin-bottom:22px}
+.disc-wrap{width:min(54vh,43vw,570px);aspect-ratio:1;display:grid;place-items:center;position:relative;filter:drop-shadow(0 24px 45px #000b)}
+.disc{width:100%;height:100%;border-radius:50%;position:relative;display:grid;place-items:center;background:repeating-radial-gradient(circle at 50% 50%,#171918 0px,#171918 2px,#252824 3px,#161817 5px,#171918 8px);border:1px solid #5c5e55;box-shadow:inset 0 0 0 8px #0b0d0c,inset 0 0 0 10px #74766a44,inset 0 0 0 26px #090b0a,inset 0 0 0 27px #8d8b7a33,inset 0 0 0 48px #0a0c0b,inset 0 0 0 49px #8d8b7a2b}
+.disc:before{content:"";position:absolute;inset:5%;border-radius:50%;border:1px solid #b7b5a622;box-shadow:0 0 0 1px #000}
+.label{width:29%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f5f2e7,#d9d6c7 70%,#aaa99e);display:grid;place-items:center;color:#242620;position:relative;box-shadow:0 0 0 1px #fff8}
+.label:before{content:"BERRIES";font:700 clamp(9px,1.1vw,15px) 'Courier Prime',monospace;letter-spacing:.13em}
+.hole{position:absolute;width:7px;height:7px;background:#101210;border-radius:50%;z-index:2;box-shadow:0 0 0 1px #a5a395}
+.disc.spinning{animation:spin 7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.stage-caption{font:9px 'Courier Prime',monospace;letter-spacing:.2em;color:#7e827b;margin-top:22px}
+.info{height:100%;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:2vh 0}
+.side-label{font:10px 'Courier Prime',monospace;letter-spacing:.2em;color:#b9a69e}
+.cover{width:min(24vh,180px);aspect-ratio:1;margin:18px 0 22px;background:linear-gradient(145deg,#3b413a,#171b18 62%,#a5a18e);display:grid;place-items:center;position:relative;border:1px solid #77776a55;box-shadow:0 15px 35px #0008}
+.cover:after{content:"";position:absolute;inset:9px;border:1px solid #eee8d333}
+.cover b{font:400 38px 'Courier Prime',monospace;color:#e9e4d8}
+.track-title{font:400 clamp(23px,2.7vw,39px)/1.08 'Courier Prime',monospace;max-width:560px;overflow-wrap:anywhere;margin:0 0 9px}
+.artist{font-size:13px;color:var(--muted);margin-bottom:25px}
+.queue-head{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:17px;margin-bottom:10px}
+.queue-head strong{font:11px 'Courier Prime',monospace;letter-spacing:.16em;font-weight:400}.queue-head span{font:9px 'Courier Prime',monospace;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.chip{color:var(--muted);padding:7px 10px}.chip.active,.chip:focus{border-color:#b6a59b;color:var(--ink);background:#272823;outline:none}
+.list{min-height:0;max-height:26vh;overflow:auto;scrollbar-width:thin;scrollbar-color:#444 #111}
+.track{display:flex;align-items:center;gap:12px;padding:10px 8px;border-bottom:1px solid #242925;min-height:55px;outline:none}
+.track:focus,.track.active{background:#1b201c;border:1px solid #8c8275}
+.track .num{font:10px 'Courier Prime',monospace;color:#888d87;width:18px}.track .meta{min-width:0;flex:1}.track strong{display:block;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track small{display:block;color:var(--muted);font-size:10px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track .playmini{border:1px solid var(--line);background:#101310;width:34px;height:32px;font-size:12px}
+.status{font:10px 'Courier Prime',monospace;color:#b8a99d;min-height:16px;margin-top:12px;line-height:1.5}
+footer{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding-top:13px}
+.now strong{display:block;font:12px 'Courier Prime',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.controls{display:flex;align-items:center;gap:17px}.controls button{border:0;background:transparent;font-size:18px;color:#d7d5ca;padding:8px}.controls .mainplay{width:46px;height:46px;border-radius:50%;background:var(--cream);color:#171916;font-size:17px}
+.timeline{display:flex;align-items:center;gap:10px;justify-self:end;width:min(300px,100%);font:9px 'Courier Prime',monospace;color:var(--muted)}input[type=range]{width:100%;accent-color:#d9d6c8}
+button:focus-visible,input:focus-visible{outline:2px solid #e2d8c9;outline-offset:3px}
+@media(max-width:900px){.app{padding:18px;grid-template-rows:50px 1fr 75px;gap:10px}main{grid-template-columns:1fr 1fr;gap:20px}.disc-wrap{width:min(48vw,42vh)}.search input{width:130px}.track-title{font-size:22px}.cover{width:100px}.list{max-height:28vh}}
+@media(max-height:600px){.app{grid-template-rows:42px 1fr 65px;gap:8px}.disc-wrap{width:min(43vh,39vw)}.cover{width:80px;margin:9px 0}.artist{margin-bottom:12px}.list{max-height:22vh}.eyebrow{margin-bottom:8px}.stage-caption{margin-top:8px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">BERRIES<span>.</span></div><div class="sub">THE LISTENING ROOM</div></div><div class="header-right"><div class="mode">TV EDITION · SIDE A</div><form class="search" id="searchForm"><input id="query" type="search" placeholder="Search music" aria-label="Search music"><button type="submit">FIND</button></form></div></header>
 <main>
-<section class="hero"><div><div class="kicker">A little darker. A little closer.</div><h1>Stay inside<br><em>the sound.</em></h1><p class="intro">A listening room for late nights, old favourites and the songs you haven't found yet. Choose a mood and make it yours.</p></div><div class="feature-art"><span class="art-note">COLLECTION 001 · NOCTURNE</span></div></section>
-<section><div class="section-head"><h2>Picked for the moment</h2><small>THE BERRIES EDITS</small></div>
-<div class="cards" id="cards">
-<div class="card" tabindex="0"><div class="cover c1"><b>01</b></div><button class="play" type="button">▶ PLAY</button><strong>After Hours</strong><small>Slow evenings · 18 tracks</small></div>
-<div class="card" tabindex="0"><div class="cover c2"><b>02</b></div><button class="play" type="button">▶ PLAY</button><strong>Somewhere, Slowly</strong><small>Indie &amp; acoustic · 24 tracks</small></div>
-<div class="card" tabindex="0"><div class="cover c3"><b>03</b></div><button class="play" type="button">▶ PLAY</button><strong>Velvet Skies</strong><small>Soft classics · 16 tracks</small></div>
-<div class="card" tabindex="0"><div class="cover c4"><b>04</b></div><button class="play" type="button">▶ PLAY</button><strong>Old Photographs</strong><small>Timeless melodies · 21 tracks</small></div>
-<div class="card" tabindex="0"><div class="cover c5"><b>05</b></div><button class="play" type="button">▶ PLAY</button><strong>Midnight Radio</strong><small>Late-night listening · 19 tracks</small></div>
-</div></section>
-<section class="preferences"><div class="pref-title">Tune your taste</div><div class="pref-sub">Choose what you enjoy. Your selections stay on this demo screen only.</div>
-<div class="pref-row"><span class="pref-label">MOOD</span><button class="choice selected">Chill</button><button class="choice">Energetic</button><button class="choice">Melancholy</button><button class="choice">Dreamy</button></div>
-<div class="pref-row"><span class="pref-label">LANGUAGE</span><button class="choice selected">Any</button><button class="choice">Hindi</button><button class="choice">English</button><button class="choice">Punjabi</button><button class="choice">Instrumental</button></div>
-<div class="pref-row"><span class="pref-label">ERA / STYLE</span><button class="choice selected">Surprise me</button><button class="choice">Classics</button><button class="choice">Indie</button><button class="choice">Modern</button><button class="choice">Retro</button></div>
-<div class="status" id="status" aria-live="polite">Your starting mix: Chill · Any language · Surprise me</div>
-</section>
-</main><footer class="bottom"><span>BERRIES © 2026</span><span class="hint">REMOTE: ← → to move · OK to select</span><span>INTERFACE PREVIEW · 01</span></footer>
+<section class="stage"><div class="eyebrow">A LITTLE DARKER. A LITTLE CLOSER.</div><div class="disc-wrap"><div class="disc" id="disc"><div class="label"></div><div class="hole"></div></div></div><div class="stage-caption">BERRIES RECORD PLAYER / 001</div></section>
+<section class="info"><div class="side-label">NOW PLAYING · YOUR SELECTION</div><div class="cover"><b id="coverMark">B.</b></div><h1 class="track-title" id="nowTitle">Choose a record.</h1><div class="artist" id="nowArtist">Search a mood or pick a track to begin.</div>
+<div class="queue-head"><strong id="listHeading">THE COLLECTION</strong><span id="count">OPEN CATALOGUE</span></div>
+<div class="filters" id="filters"><button class="chip active" data-term="ambient">AMBIENT</button><button class="chip" data-term="indie">INDIE</button><button class="chip" data-term="jazz">JAZZ</button><button class="chip" data-term="classical">CLASSICAL</button><button class="chip" data-term="electronic">ELECTRONIC</button></div>
+<div class="list" id="tracks" aria-label="Track results"></div><div class="status" id="status" role="status">Connecting to the open music catalogue…</div></section>
+</main>
+<footer><div class="now"><strong id="footerTitle">BERRIES · READY</strong><small id="footerArtist">No track selected</small></div><div class="controls"><button id="prev" aria-label="Previous track">|◀</button><button class="mainplay" id="toggle" aria-label="Play or pause">▶</button><button id="next" aria-label="Next track">▶|</button></div><div class="timeline"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" value="0" aria-label="Seek through track"><span id="duration">0:00</span></div></footer>
 </div>
+<audio id="audio" preload="none"></audio>
 <script>
-const cards=[...document.querySelectorAll('.card')],status=document.getElementById('status');let index=0;
-function focusCard(i){index=(i+cards.length)%cards.length;cards.forEach((c,n)=>c.classList.toggle('active',n===index));cards[index].focus({preventScroll:true});cards[index].scrollIntoView({block:'nearest',inline:'nearest'});}
-cards.forEach((c,i)=>{c.addEventListener('focus',()=>{index=i;cards.forEach((x,n)=>x.classList.toggle('active',n===i));});c.querySelector('.play').addEventListener('click',e=>{e.stopPropagation();status.textContent='Playback is not connected in this interface preview yet.';});c.addEventListener('click',()=>{status.textContent='Selected: '+c.querySelector('strong').textContent+' · Playback is not connected yet.';});});
-document.querySelectorAll('.pref-row').forEach(row=>{row.querySelectorAll('.choice').forEach(btn=>btn.addEventListener('click',()=>{row.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');const values=[...document.querySelectorAll('.pref-row')].map(r=>r.querySelector('.choice.selected')?.textContent||'');status.textContent='Your taste: '+values.join(' · ');}));});
-document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown'].includes(e.key)){e.preventDefault();focusCard(index+1)}if(['ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();focusCard(index-1)}if(e.key==='Enter'&&cards[index]){e.preventDefault();status.textContent='Selected: '+cards[index].querySelector('strong').textContent+' · Playback is not connected yet.';}});
-</script></body></html>
+const API='https://archive.org/advancedsearch.php';
+const $=s=>document.querySelector(s),audio=$('#audio');
+let results=[],current=-1,saved=JSON.parse(localStorage.getItem('berries_tv_saved')||'[]'),activeIndex=0,busy=false;
+const allowed=u=>/creativecommons\.org\/(licenses\/(by|by-sa|zero)|publicdomain)\//i.test(u||'');
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(n)?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'0:00';
+function status(s){$('#status').textContent=s}
+function render(){const box=$('#tracks');box.innerHTML='';$('#count').textContent=results.length+' RECORDS';if(!results.length){box.innerHTML='<div class="status">No matching records. Try another mood.</div>';return}results.forEach((t,i)=>{const el=document.createElement('div');el.className='track'+(i===activeIndex?' active':'');el.tabIndex=0;el.dataset.index=i;el.innerHTML='<span class="num">'+String(i+1).padStart(2,'0')+'</span><div class="meta"><strong>'+esc(t.title)+'</strong><small>'+esc(t.creator||'Unknown artist')+'</small></div><button class="playmini" aria-label="Play '+esc(t.title)+'">▶</button>';el.addEventListener('focus',()=>{activeIndex=i;document.querySelectorAll('.track').forEach((x,n)=>x.classList.toggle('active',n===i))});el.addEventListener('click',()=>playTrack(i));el.querySelector('button').addEventListener('click',e=>{e.stopPropagation();playTrack(i)});box.append(el)})}
+async function search(term){if(busy)return;busy=true;status('Searching the open catalogue…');$('#tracks').innerHTML='';try{const words=term.trim().split(/\s+/).filter(Boolean);const clause=words.map(w=>'(title:'+w+' OR creator:'+w+')').join(' AND ');const url=API+'?q='+encodeURIComponent('mediatype:audio AND '+clause)+'&fl[]=identifier,title,creator,licenseurl&rows=30&page=1&output=json';const res=await fetch(url);if(!res.ok)throw Error('Search failed');const data=await res.json();results=(data.response?.docs||[]).filter(x=>allowed(x.licenseurl)).map(x=>({identifier:x.identifier,title:Array.isArray(x.title)?x.title[0]:x.title,creator:Array.isArray(x.creator)?x.creator.join(', '):x.creator,licenseurl:x.licenseurl}));activeIndex=0;render();status(results.length?'Choose a record. Press OK or Enter to play.':'No openly licensed matches. Try a broader search.')}catch(e){status('Catalogue unavailable. Check the TV internet connection and try again.')}finally{busy=false}}
+async function playTrack(i){if(i<0||i>=results.length)return;const t=results[i];status('Loading '+t.title+'…');try{const r=await fetch('https://archive.org/metadata/'+encodeURIComponent(t.identifier));if(!r.ok)throw Error();const meta=await r.json();const files=(meta.files||[]).filter(f=>/^(VBR MP3|MP3|128Kbps MP3|64Kbps MP3)$/i.test(f.format||'')&&!/_(meta|files)\.xml$/i.test(f.name||''));const f=files.find(x=>!String(x.name).toLowerCase().includes('sample'))||files[0];if(!f)throw Error('No MP3');audio.src='https://archive.org/download/'+encodeURIComponent(t.identifier)+'/'+f.name.split('/').map(encodeURIComponent).join('/');audio.load();await audio.play();current=i;activeIndex=i;$('#nowTitle').textContent=t.title;$('#nowArtist').textContent=(t.creator||'Unknown artist')+' · INTERNET ARCHIVE';$('#footerTitle').textContent=t.title;$('#footerArtist').textContent=t.creator||'Unknown artist';$('#toggle').textContent='Ⅱ';$('#disc').classList.add('spinning');render();status('Playing · Open catalogue · Check source licence before reuse.')}catch(e){status('This recording could not be played. Try another track.');$('#toggle').textContent='▶';$('#disc').classList.remove('spinning')}}
+function toggle(){if(!audio.src){status('Choose a record first.');return}if(audio.paused)audio.play().catch(()=>status('Playback could not start.'));else audio.pause()}
+function step(d){const n=current<0?0:current+d;if(n>=0&&n<results.length)playTrack(n)}
+$('#searchForm').addEventListener('submit',e=>{e.preventDefault();const q=$('#query').value.trim();if(q)search(q)});
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-term]');if(!b)return;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));$('#query').value=b.dataset.term;search(b.dataset.term)});
+$('#toggle').onclick=toggle;$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+audio.addEventListener('play',()=>{$('#toggle').textContent='Ⅱ';$('#disc').classList.add('spinning')});audio.addEventListener('pause',()=>{$('#toggle').textContent='▶';$('#disc').classList.remove('spinning')});audio.addEventListener('timeupdate',()=>{$('#elapsed').textContent=fmt(audio.currentTime);$('#duration').textContent=fmt(audio.duration);$('#seek').value=audio.duration?audio.currentTime/audio.duration*100:0});$('#seek').addEventListener('input',()=>{if(audio.duration)audio.currentTime=audio.duration*Number($('#seek').value)/100});audio.addEventListener('ended',()=>step(1));
+document.addEventListener('keydown',e=>{const focused=document.activeElement;if(e.key==='ArrowDown'||e.key==='ArrowUp'){const rows=[...document.querySelectorAll('.track')];if(rows.length&&rows.includes(focused)){e.preventDefault();const i=rows.indexOf(focused)+(e.key==='ArrowDown'?1:-1);rows[Math.max(0,Math.min(rows.length-1,i))]?.focus()}else if(e.key==='ArrowDown')document.querySelector('.track')?.focus()}if(e.key===' '&&!['INPUT','BUTTON'].includes(focused.tagName)){e.preventDefault();toggle()}if(e.key==='MediaPlayPause'){e.preventDefault();toggle()}if(e.key==='ArrowLeft'&&focused.tagName!=='INPUT'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'&&focused.tagName!=='INPUT'){e.preventDefault();step(1)}});
+search('ambient');
+</script>
+</body></html>
